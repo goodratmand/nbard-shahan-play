@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
-:HL["/nbard-shahan-play/_next/static/chunks/26t-pgryxx_mq.css","style"]
+:HL["/nbard-shahan-play/_next/static/chunks/1f9l1qugda071.css","style"]
 :HL["/nbard-shahan-play/_next/static/chunks/1hfj-3--y0cro.css","style"]
 2:T176c,
 (function(){
@@ -125,7 +125,7 @@
   });
 })();
 8:X
-0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/nbard-shahan-play/_next/static/chunks/26t-pgryxx_mq.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/nbard-shahan-play/_next/static/chunks/1hfj-3--y0cro.css","precedence":"next"}],["$","script","script-0",{"src":"/nbard-shahan-play/_next/static/chunks/2fq7njypwd3d-.js","async":true}],["$","script","script-1",{"src":"/nbard-shahan-play/_next/static/chunks/2jnja7ckjzegl.js","async":true}]],["$","html",null,{"lang":"fa","dir":"rtl","children":["$","body",null,{"className":"_5ncpca_variable antialiased bg-[#101827] text-amber-50 nbard-body","children":[false,["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}]}]]}],"p":"$@7","v":null,"s":"$8"}}},"u":"$@9","b":"BaSgRKVmDlS0oAB6Fv9ia"}
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/nbard-shahan-play/_next/static/chunks/1f9l1qugda071.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/nbard-shahan-play/_next/static/chunks/1hfj-3--y0cro.css","precedence":"next"}],["$","script","script-0",{"src":"/nbard-shahan-play/_next/static/chunks/2fq7njypwd3d-.js","async":true}],["$","script","script-1",{"src":"/nbard-shahan-play/_next/static/chunks/2jnja7ckjzegl.js","async":true}]],["$","html",null,{"lang":"fa","dir":"rtl","children":["$","body",null,{"className":"_5ncpca_variable antialiased bg-[#101827] text-amber-50 nbard-body","children":[false,["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}]}]]}],"p":"$@7","v":null,"s":"$8"}}},"u":"$@9","b":"7gGa0eU5KSUHwoeRjS5sN"}
 a:"/nbard-shahan-play/_next/static/chunks/2fq7njypwd3d-.js"
 b:"/nbard-shahan-play/_next/static/chunks/2jnja7ckjzegl.js"
 c:I[15903,["$a","$b"],"default"]
