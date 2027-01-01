@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/2j_16gbyjjdm0.css","style"]
-:HL["/_next/static/chunks/1hfj-3--y0cro.css","style"]
+:HL["/nbard-shahan-play/_next/static/chunks/426mia9ma_plj.css","style"]
+:HL["/nbard-shahan-play/_next/static/chunks/1hfj-3--y0cro.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"icon-studio","h":64,"c":"$Q2"}]]
-0:{"b":"1Ek00X_r5-cHrJgwCEMf2","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"29QviaHaSXjFV4mfHj7Ul","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
