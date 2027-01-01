@@ -1,0 +1,169 @@
+1:"$Sreact.fragment"
+d:"/_next/static/chunks/2fq7njypwd3d-.js"
+e:"/_next/static/chunks/3-oafza72zt0_.js"
+f:"/_next/static/chunks/2g813h3rbrucj.js"
+10:I[63491,["$d","$e","$f"],"default"]
+:HL["/_next/static/chunks/2j_16gbyjjdm0.css","style"]
+:HL["/_next/static/chunks/1hfj-3--y0cro.css","style"]
+:HC["/",""]
+2:T176c,
+(function(){
+  var T0 = Date.now();
+  var TEST_HANG = location.search.indexOf('nbard-test-hang') >= 0;
+  function booted(){ return !TEST_HANG && !!(window).__NBARD_BOOTED; }
+  function locks(){
+    try {
+      return {
+        repair: !!sessionStorage.getItem('nbard-repair'),
+        nuked: !!sessionStorage.getItem('nbard-nuked')
+      };
+    } catch(e){ return { repair: true, nuked: true }; }
+  }
+  function overlay(kind){
+    var el = document.querySelector('[data-nbard-fix]');
+    if (el && el.getAttribute('data-nbard-fix') === kind) return el;
+    if (el) el.remove();
+    el = document.createElement('div');
+    el.setAttribute('data-nbard-fix', kind);
+    el.style.cssText = 'position:fixed;inset:0;background:#101827;color:#fcd34d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:2147483647;text-align:center;padding:24px;font-family:Tahoma,sans-serif;font-size:15px;line-height:2';
+    if (kind === 'spin') {
+      el.innerHTML = '<div style="font-size:34px;font-weight:900;color:#fbbf24">نبرد شاهان</div><div style="width:34px;height:34px;border:4px solid #92400e;border-top-color:#fcd34d;border-radius:50%;animation:spin 0.9s linear infinite"></div><div>در حال بارگذاری… <span data-nbard-sec style="font-weight:900">0</span> ثانیه</div><div style="font-size:12px;color:#fde68a99">روی اینترنتِ کند تا نیم دقیقه طول می‌کشد</div>';
+      var st = document.createElement('style');
+      st.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+      el.appendChild(st);
+    } else {
+      el.innerHTML = '<div style="font-size:26px;font-weight:900;color:#fbbf24">بارگیریِ بازی بیش از حد انتظار طول کشید</div><div style="color:#fde68a;max-width:420px">دکمه‌ی زیر را بزنید؛ اگر باز برنگشت، چند لحظه بعد دوباره تلاش کنید — نیازی به پاک‌کردنِ دستیِ کش نیست.</div>';
+      var b = document.createElement('button');
+      b.textContent = 'بارگیری دوباره';
+      b.style.cssText = 'margin-top:6px;padding:12px 34px;font-size:17px;font-weight:900;font-family:inherit;color:#241a10;background:linear-gradient(#fbbf24,#d97706);border:none;border-radius:14px;cursor:pointer';
+      b.onclick = function(){
+        try {
+          sessionStorage.removeItem('nbard-repair');
+          sessionStorage.removeItem('nbard-nuked');
+          sessionStorage.removeItem('nbard-fix-n');
+        } catch(e2){}
+        location.reload();
+      };
+      el.appendChild(b);
+    }
+    document.body.appendChild(el);
+    return el;
+  }
+  function clearLocks(){
+    try {
+      sessionStorage.removeItem('nbard-repair');
+      sessionStorage.removeItem('nbard-nuked');
+      sessionStorage.removeItem('nbard-fix-n');
+    } catch(e){}
+  }
+  function repairReload(){
+    // v92 — اگر سند هنوز در حالِ دریافتِ اسکریپت‌هاست، قطعش نکن — ریلودِ وسطِ
+    // استریم، بارگیریِ کند را بی‌پایان می‌کند؛ تیکِ بعدی دوباره چک می‌کند
+    if (document.readyState === 'loading') return;
+    try { sessionStorage.setItem('nbard-repair','1'); } catch(e){}
+    location.reload();
+  }
+  function nukeAndReload(){
+    if (document.readyState === 'loading') return;
+    // v92 — مهلتِ ۶ ثانیه: شبکه‌ی معلق زنجیره‌ی ترمیم را یخ نمی‌زند
+    var settled = false;
+    var to = setTimeout(function(){
+      if (settled) return; settled = true;
+      overlay('error');
+    }, 6000);
+    fetch('manifest.json', { cache: 'no-store' })
+      .then(function(r){
+        if (settled) return; settled = true; clearTimeout(to);
+        if (!r || !r.ok) { overlay('error'); return; }
+        try { sessionStorage.setItem('nbard-nuked','1'); } catch(e2){}
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          navigator.serviceWorker.getRegistrations().then(function(rs){
+            rs.forEach(function(rr){ rr.unregister(); });
+          }).catch(function(){});
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }).catch(function(){});
+        }
+        setTimeout(function(){ location.reload(); }, 200);
+      })
+      .catch(function(){
+        if (settled) return; settled = true; clearTimeout(to);
+        overlay('error');
+      });
+  }
+  function tick(){
+    if (booted()) {
+      var el = document.querySelector('[data-nbard-fix]');
+      if (el) el.remove();
+      clearInterval(iv);
+      return;
+    }
+    var t = Date.now() - T0;
+    var lk = locks();
+    if (t > 90000) {
+      if (!lk.repair) { repairReload(); return; }
+      if (!lk.nuked) { nukeAndReload(); return; }
+      overlay('error');
+    } else if (t > 45000) {
+      if (!lk.repair) { repairReload(); return; }
+      spin();
+    } else if (t > 8000) {
+      spin();
+    }
+    // v92 — شمارشِ ثانیه + دکمه‌ی گریزِ دستی از ثانیه‌ی ۲۰ — کاربر هرگز گروگان نیست
+    function spin(){
+      var el = overlay('spin');
+      var sec = el.querySelector('[data-nbard-sec]');
+      if (sec) sec.textContent = Math.floor(t / 1000);
+      if (t > 20000 && !el.querySelector('button')) {
+        var b = document.createElement('button');
+        b.textContent = 'بارگیری دوباره';
+        b.style.cssText = 'margin-top:10px;padding:11px 30px;font-size:15px;font-weight:900;font-family:inherit;color:#241a10;background:linear-gradient(#fbbf24,#d97706);border:none;border-radius:14px;cursor:pointer';
+        b.onclick = function(){ clearLocks(); location.reload(); };
+        el.appendChild(b);
+      }
+    }
+  }
+  var iv = setInterval(tick, 1000);
+  window.addEventListener('pageshow', function(e){
+    if (e && e.persisted && !booted()) T0 = Date.now();
+  });
+})();
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lb","p":false,"v":null}}]]
+7:[["children",{"s":"icon-studio","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","icon-studio",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2j_16gbyjjdm0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1hfj-3--y0cro.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/2fq7njypwd3d-.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3-oafza72zt0_.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"fa","dir":"rtl","children":["$","body",null,{"className":"_5ncpca_variable antialiased bg-[#101827] text-amber-50 nbard-body","children":[false,["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Lc","p":false,"v":null}},"m":"$undefined","G":["$10",["$L11","$L12"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"1Ek00X_r5-cHrJgwCEMf2"}
+13:I[15903,["$d","$e"],"default"]
+14:I[88955,["$d","$e"],"default"]
+15:I[39756,["$d","$e"],"default"]
+16:"/_next/static/chunks/15n9yyw1j235q.js"
+17:I[58298,["$d","$e","$16"],"default"]
+18:I[37457,["$d","$e"],"default"]
+19:I[77855,["$d","$e"],"Toaster"]
+1a:I[47257,["$d","$e"],"ClientPageRoot"]
+1b:"/_next/static/chunks/27-yfqdnyucr7.js"
+1c:"/_next/static/chunks/0jgf9-45cwos_.js"
+1d:"/_next/static/chunks/1gjafp5iieosb.js"
+1e:I[6085,["$d","$e","$1b","$1c","$1d"],"default"]
+21:I[97367,["$d","$e"],"OutletBoundary"]
+22:"$Sreact.suspense"
+24:"ViewportBoundary"
+25:I[97367,["$d","$e"],"$24"]
+27:"MetadataBoundary"
+28:I[97367,["$d","$e"],"$27"]
+3:["$","$L13",null,{}]
+4:["$","$L14",null,{}]
+5:["$","$L15",null,{"parallelRouterKey":"children","error":"$17","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/15n9yyw1j235q.js","async":true,"nonce":"$undefined"}]],"template":["$","$L18",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]
+6:["$","$L19",null,{}]
+8:["$","$1","c",{"children":[null,["$","$L15",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L18",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[["$","$L1a",null,{"Component":"$1e","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@1f","$@20"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/27-yfqdnyucr7.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0jgf9-45cwos_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1gjafp5iieosb.js","async":true,"nonce":"$undefined"}]],["$","$L21",null,{"children":["$","$22",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]]}]
+c:["$","$1","h",{"children":[null,["$","$L25",null,{"children":"$L26"}],["$","$L28",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$22",null,{"name":"Next.Metadata","children":"$L29"}]}],null]}],null]}]
+11:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2j_16gbyjjdm0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+12:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1hfj-3--y0cro.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+9:C
+1f:{}
+20:"$b:props:children:0:props:serverProvidedParams:params"
+26:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#101827"}]]
+2a:I[27201,["$d","$e"],"IconMark"]
+23:null
+29:[["$","title","0",{"children":"نبرد شاهان | اسطوره‌های شاهنامه روی میدان"}],["$","meta","1",{"name":"description","content":"بازی کارت‌محورِ نبرد بلادرنگ با اساطیر، پهلوانان و شاهان ایران باستان — رستم، اسفندیار، سیمرغ، ضحاک و قهرمانانِ شاهنامه در آرناهای افسانه‌ای ایران"}],["$","link","2",{"rel":"manifest","href":"/manifest.json","crossOrigin":"$undefined"}],["$","meta","3",{"name":"keywords","content":"بازی,کلش رویال,اساطیر ایران,شاهنامه,نبرد شاهان,Persian game,Shahnameh game"}],["$","link","4",{"rel":"icon","href":"/icon.png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/icon.png"}],["$","$L2a","6",{}]]

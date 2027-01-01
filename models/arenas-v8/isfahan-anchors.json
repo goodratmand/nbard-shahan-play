@@ -1,0 +1,342 @@
+{
+ "ANCHOR_own_king_castle": [
+  0,
+  0,
+  14.3
+ ],
+ "ANCHOR_enemy_king_castle": [
+  0,
+  0,
+  -14.3
+ ],
+ "ANCHOR_own_left_princess_tower": [
+  -5.6,
+  0,
+  10.8
+ ],
+ "ANCHOR_own_right_princess_tower": [
+  5.6,
+  0,
+  10.8
+ ],
+ "ANCHOR_enemy_left_princess_tower": [
+  -5.6,
+  0,
+  -10.8
+ ],
+ "ANCHOR_enemy_right_princess_tower": [
+  5.6,
+  0,
+  -10.8
+ ],
+ "ANCHOR_left_bridge": [
+  -5.6,
+  0,
+  0
+ ],
+ "ANCHOR_right_bridge": [
+  5.6,
+  0,
+  0
+ ],
+ "ANCHOR_center": [
+  0,
+  0,
+  0
+ ],
+ "ANCHOR_landmark": [
+  0,
+  0,
+  -24
+ ],
+ "RAMPART_PLATFORM_own_king": [
+  0,
+  7.11,
+  14.3
+ ],
+ "RAMPART_PLATFORM_own_king_gold_edge": [
+  0,
+  7.23,
+  12.4
+ ],
+ "RAMPART_PLATFORM_own_king_gold_edge001": [
+  0,
+  7.23,
+  16.2
+ ],
+ "RAMPART_PLATFORM_own_king_gold_edge002": [
+  3.7,
+  7.23,
+  14.3
+ ],
+ "RAMPART_PLATFORM_own_king_gold_edge003": [
+  -3.7,
+  7.23,
+  14.3
+ ],
+ "ANCHOR_guard_own_king_left": [
+  -2.6,
+  7.24,
+  13.15
+ ],
+ "ANCHOR_guard_own_king_center_left": [
+  -0.9,
+  7.24,
+  13.15
+ ],
+ "ANCHOR_guard_own_king_center_right": [
+  0.9,
+  7.24,
+  13.15
+ ],
+ "ANCHOR_guard_own_king_right": [
+  2.6,
+  7.24,
+  13.15
+ ],
+ "ANCHOR_hero_own_king": [
+  0,
+  7.24,
+  13.95
+ ],
+ "ANCHOR_rampart_own_king": [
+  0,
+  7.24,
+  14.3
+ ],
+ "RAMPART_PLATFORM_enemy_king": [
+  0,
+  7.11,
+  -14.3
+ ],
+ "RAMPART_PLATFORM_enemy_king_gold_edge": [
+  0,
+  7.23,
+  -16.2
+ ],
+ "RAMPART_PLATFORM_enemy_king_gold_edge001": [
+  0,
+  7.23,
+  -12.4
+ ],
+ "RAMPART_PLATFORM_enemy_king_gold_edge002": [
+  3.7,
+  7.23,
+  -14.3
+ ],
+ "RAMPART_PLATFORM_enemy_king_gold_edge003": [
+  -3.7,
+  7.23,
+  -14.3
+ ],
+ "ANCHOR_guard_enemy_king_left": [
+  -2.6,
+  7.24,
+  -13.15
+ ],
+ "ANCHOR_guard_enemy_king_center_left": [
+  -0.9,
+  7.24,
+  -13.15
+ ],
+ "ANCHOR_guard_enemy_king_center_right": [
+  0.9,
+  7.24,
+  -13.15
+ ],
+ "ANCHOR_guard_enemy_king_right": [
+  2.6,
+  7.24,
+  -13.15
+ ],
+ "ANCHOR_hero_enemy_king": [
+  0,
+  7.24,
+  -13.95
+ ],
+ "ANCHOR_rampart_enemy_king": [
+  0,
+  7.24,
+  -14.3
+ ],
+ "RAMPART_PLATFORM_own_left_princess": [
+  -5.6,
+  5.61,
+  10.8
+ ],
+ "RAMPART_PLATFORM_own_left_princess_gold_edge": [
+  -5.6,
+  5.73,
+  9.2
+ ],
+ "RAMPART_PLATFORM_own_left_princess_gold_edge001": [
+  -5.6,
+  5.73,
+  12.4
+ ],
+ "RAMPART_PLATFORM_own_left_princess_gold_edge002": [
+  -4,
+  5.73,
+  10.8
+ ],
+ "RAMPART_PLATFORM_own_left_princess_gold_edge003": [
+  -7.2,
+  5.73,
+  10.8
+ ],
+ "ANCHOR_guard_own_left_princess_left": [
+  -6.55,
+  5.74,
+  9.85
+ ],
+ "ANCHOR_guard_own_left_princess_right": [
+  -4.65,
+  5.74,
+  9.85
+ ],
+ "ANCHOR_hero_own_left_princess": [
+  -5.6,
+  5.74,
+  10.55
+ ],
+ "ANCHOR_rampart_own_left_princess": [
+  -5.6,
+  5.74,
+  10.8
+ ],
+ "RAMPART_PLATFORM_own_right_princess": [
+  5.6,
+  5.61,
+  10.8
+ ],
+ "RAMPART_PLATFORM_own_right_princess_gold_edge": [
+  5.6,
+  5.73,
+  9.2
+ ],
+ "RAMPART_PLATFORM_own_right_princess_gold_edge001": [
+  5.6,
+  5.73,
+  12.4
+ ],
+ "RAMPART_PLATFORM_own_right_princess_gold_edge002": [
+  7.2,
+  5.73,
+  10.8
+ ],
+ "RAMPART_PLATFORM_own_right_princess_gold_edge003": [
+  4,
+  5.73,
+  10.8
+ ],
+ "ANCHOR_guard_own_right_princess_left": [
+  4.65,
+  5.74,
+  9.85
+ ],
+ "ANCHOR_guard_own_right_princess_right": [
+  6.55,
+  5.74,
+  9.85
+ ],
+ "ANCHOR_hero_own_right_princess": [
+  5.6,
+  5.74,
+  10.55
+ ],
+ "ANCHOR_rampart_own_right_princess": [
+  5.6,
+  5.74,
+  10.8
+ ],
+ "RAMPART_PLATFORM_enemy_left_princess": [
+  -5.6,
+  5.61,
+  -10.8
+ ],
+ "RAMPART_PLATFORM_enemy_left_princess_gold_edge": [
+  -5.6,
+  5.73,
+  -12.4
+ ],
+ "RAMPART_PLATFORM_enemy_left_princess_gold_edge001": [
+  -5.6,
+  5.73,
+  -9.2
+ ],
+ "RAMPART_PLATFORM_enemy_left_princess_gold_edge002": [
+  -4,
+  5.73,
+  -10.8
+ ],
+ "RAMPART_PLATFORM_enemy_left_princess_gold_edge003": [
+  -7.2,
+  5.73,
+  -10.8
+ ],
+ "ANCHOR_guard_enemy_left_princess_left": [
+  -6.55,
+  5.74,
+  -9.85
+ ],
+ "ANCHOR_guard_enemy_left_princess_right": [
+  -4.65,
+  5.74,
+  -9.85
+ ],
+ "ANCHOR_hero_enemy_left_princess": [
+  -5.6,
+  5.74,
+  -10.55
+ ],
+ "ANCHOR_rampart_enemy_left_princess": [
+  -5.6,
+  5.74,
+  -10.8
+ ],
+ "RAMPART_PLATFORM_enemy_right_princess": [
+  5.6,
+  5.61,
+  -10.8
+ ],
+ "RAMPART_PLATFORM_enemy_right_princess_gold_edge": [
+  5.6,
+  5.73,
+  -12.4
+ ],
+ "RAMPART_PLATFORM_enemy_right_princess_gold_edge001": [
+  5.6,
+  5.73,
+  -9.2
+ ],
+ "RAMPART_PLATFORM_enemy_right_princess_gold_edge002": [
+  7.2,
+  5.73,
+  -10.8
+ ],
+ "RAMPART_PLATFORM_enemy_right_princess_gold_edge003": [
+  4,
+  5.73,
+  -10.8
+ ],
+ "ANCHOR_guard_enemy_right_princess_left": [
+  4.65,
+  5.74,
+  -9.85
+ ],
+ "ANCHOR_guard_enemy_right_princess_right": [
+  6.55,
+  5.74,
+  -9.85
+ ],
+ "ANCHOR_hero_enemy_right_princess": [
+  5.6,
+  5.74,
+  -10.55
+ ],
+ "ANCHOR_rampart_enemy_right_princess": [
+  5.6,
+  5.74,
+  -10.8
+ ]
+}
